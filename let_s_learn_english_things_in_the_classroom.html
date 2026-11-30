@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LET'S LEARN ENGLISH: THINGS IN THE CLASSROOM</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (OFFLINE SELF-CONTAINED)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #eef4ff;
+      --bg-card: #ffffff;
+      --bg-soft: #f8faff;
+      --text-main: #132238;
+      --text-muted: #526480;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --accent-green: #10b981;
+      --accent-green-dark: #059669;
+      --accent-purple: #8b5cf6;
+      --accent-rose: #f43f5e;
+      --border: #dbe4f0;
+      --shadow-sm: 0 4px 12px rgba(19, 34, 56, 0.06);
+      --shadow-md: 0 12px 28px rgba(19, 34, 56, 0.10);
+      --shadow-lg: 0 20px 45px rgba(19, 34, 56, 0.14);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-full: 9999px;
+      --font-sans: "Trebuchet MS", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 15% 15%, #e0ecff 0%, #f4f8ff 48%, #e8f5ef 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.projector-mode .teacher-drawer,
+    body.projector-mode #toggle-teacher-btn {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       APP SHELL & 16:9 STAGE
+       ========================================================================= */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 16px 16px;
+      gap: 12px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .stage-indicator {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-title-mini {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stage-meta-mini {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       BUTTONS & INTERACTIVE CONTROLS
+       ========================================================================= */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(2px) scale(0.985);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+    }
+
+    .btn-lg {
+      padding: 14px 26px;
+      font-size: 1.2rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--primary-dark);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+    .btn-success {
+      background: var(--accent-green);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--accent-green-dark);
+    }
+    .btn-success:hover:not(:disabled) { background: var(--accent-green-dark); }
+
+    .btn-warning {
+      background: var(--secondary);
+      color: #132238;
+      box-shadow: 0 4px 0 var(--secondary-dark);
+    }
+    .btn-warning:hover:not(:disabled) { background: var(--secondary-dark); color: #fff; }
+
+    .btn-purple {
+      background: var(--accent-purple);
+      color: #fff;
+      box-shadow: 0 4px 0 #6d28d9;
+    }
+    .btn-purple:hover:not(:disabled) { background: #7c3aed; }
+
+    .btn-rose {
+      background: var(--accent-rose);
+      color: #fff;
+      box-shadow: 0 4px 0 #be123c;
+    }
+    .btn-rose:hover:not(:disabled) { background: #e11d48; }
+
+    .btn-neutral {
+      background: #e9eff8;
+      color: var(--text-main);
+      box-shadow: 0 4px 0 #c5d3e8;
+    }
+    .btn-neutral:hover:not(:disabled) { background: #dce6f5; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-soft); border-color: #b7c8e0; }
+
+    /* =========================================================================
+       WORKSPACE GRID (STAGE + OPTIONAL TEACHER DRAWER)
+       ========================================================================= */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .workspace.no-drawer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (max-width: 1180px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* 16:9 Landscape Classroom Screen */
+    .projector-frame {
+      background: var(--bg-card);
+      border: 3px solid #cbd9ee;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      aspect-ratio: 16 / 9;
+      min-height: 520px;
+      max-height: 78vh;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .projector-frame {
+        aspect-ratio: auto;
+        min-height: 560px;
+        max-height: none;
+      }
+    }
+
+    .slide-header {
+      background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 55%, #ecfdf5 100%);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+    }
+
+    .time-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #fcd34d;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 20px 26px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-footer-nav {
+      background: #f8faff;
+      border-top: 2px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .step-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-dot.active {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.12);
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    .step-dot.done {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* =========================================================================
+       SLIDE SPECIFIC LAYOUTS (LARGE CLASSROOM READABILITY)
+       ========================================================================= */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      height: 100%;
+    }
+
+    @media (max-width: 820px) {
+      .welcome-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-title-1 {
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 900;
+      color: var(--accent-purple);
+      letter-spacing: 0.8px;
+      margin: 0 0 6px;
+    }
+
+    .hero-title-2 {
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text-main);
+      margin: 0 0 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin: 0 0 22px;
+      line-height: 1.45;
+    }
+
+    .svg-box {
+      width: 100%;
+      max-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+    }
+
+    /* Vocabulary Card Layout */
+    .vocab-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .vocab-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vocab-visual-card {
+      background: linear-gradient(160deg, #f0f7ff 0%, #fefce8 100%);
+      border: 3px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 270px;
+    }
+
+    .vocab-word-en {
+      font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 0 0 6px;
+      line-height: 1.1;
+    }
+
+    .vocab-word-id {
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--accent-green-dark);
+      margin: 0 0 18px;
+    }
+
+    .vocab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .vocab-mini-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: #eef2ff;
+      color: #1e3a8a;
+      border: 2px solid transparent;
+    }
+
+    .vocab-mini-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    /* Sentence Patterns Layout */
+    .pattern-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pattern-tab {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.95rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .pattern-tab.active {
+      background: var(--accent-purple);
+      color: #fff;
+    }
+
+    .dialogue-box {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .dialogue-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bubble {
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .bubble-q {
+      background: #eff6ff;
+      border-left: 7px solid var(--primary);
+      color: #0f172a;
+      animation: popIn 0.25s ease;
+    }
+
+    .bubble-a {
+      background: #ecfdf5;
+      border-left: 7px solid var(--accent-green);
+      color: #064e3b;
+      animation: popIn 0.25s ease;
+    }
+
+    .bubble-label {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 4px;
+      opacity: 0.75;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* A & An Two Columns */
+    .article-rule-banner {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      font-weight: 800;
+      color: #78350f;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-around;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-a {
+      background: #eff6ff;
+      border: 3px solid #93c5fd;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .col-an {
+      background: #fdf2f8;
+      border: 3px solid #f9a8d4;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .col-heading {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+
+    .article-item {
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Expressions Grid */
+    .expr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .expr-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .expr-card {
+      background: #f8faff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .expr-en {
+      font-size: clamp(1.3rem, 2vw, 1.7rem);
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .expr-id {
+      font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+    }
+
+    /* Teams & Scoreboard */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .teams-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .team-card {
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .team-1 { background: #eff6ff; border-color: #60a5fa; }
+    .team-2 { background: #fef3c7; border-color: #fbbf24; }
+    .team-3 { background: #ecfdf5; border-color: #34d399; }
+
+    .team-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .team-score-big {
+      font-size: 2.1rem;
+      font-weight: 900;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+    }
+
+    .team-members-input {
+      width: 100%;
+      border: 2px solid rgba(19, 34, 56, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    /* Games Layout */
+    .game-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mini-score-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mini-score-pill {
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 2px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .guess-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .guess-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choices-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 600px) {
+      .choices-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-chip {
+      padding: 14px 10px;
+      border-radius: var(--radius-md);
+      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      font-weight: 900;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 3px solid #cbd5e1;
+      text-align: center;
+    }
+
+    .choice-chip.reveal-correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+    }
+
+    /* Listen & Match 5 Cards */
+    .listen-five-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    @media (max-width: 900px) {
+      .listen-five-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .listen-card {
+      background: #f8faff;
+      border: 3px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .listen-card.matched-reveal {
+      background: #dcfce7;
+      border-color: #16a34a;
+      transform: scale(1.04);
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.22);
+    }
+
+    .listen-card-label {
+      margin-top: 6px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #1e293b;
+      min-height: 32px;
+    }
+
+    /* LKPD & Closing */
+    .lkpd-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .lkpd-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timer-display {
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary-dark);
+      background: #eff6ff;
+      border: 3px solid #93c5fd;
+      border-radius: var(--radius-md);
+      padding: 10px 22px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .timer-display.warning {
+      color: #b91c1c;
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .closing-banner {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .closing-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      color: var(--accent-green-dark);
+      margin: 0 0 12px;
+    }
+
+    .reflection-q {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin: 10px 0;
+      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      font-weight: 800;
+      color: #451a03;
+    }
+
+    /* =========================================================================
+       TEACHER CONTROL PANEL (HIDDEN ON PROJECTOR MODE)
+       ========================================================================= */
+    .teacher-drawer {
+      background: #ffffff;
+      border: 3px solid #94a3b8;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .teacher-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .teacher-drawer-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .tp-section {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+    }
+
+    .tp-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .tp-text {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    .tp-script {
+      background: #eef2ff;
+      border-left: 4px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 6px;
+    }
+
+    .tp-key {
+      background: #ecfdf5;
+      border-left: 4px solid var(--accent-green);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #065f46;
+      margin-top: 6px;
+    }
+
+    .score-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .audio-status-banner {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1.5px solid #bfdbfe;
+      display: none;
+    }
+
+    .audio-status-banner.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR: BRAND, STAGE PROGRESS, GLOBAL CONTROLS -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <span class="brand-badge">GRADE IV • PHASE B • 35 MIN</span>
+        <div class="stage-indicator">
+          <div id="top-stage-title" class="stage-title-mini">1. Pembukaan & Apersepsi</div>
+          <div id="top-stage-meta" class="stage-meta-mini">Tahap 1 dari 9 • Alokasi: 2 Menit</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button id="btn-home" class="btn btn-neutral" type="button" title="Kembali ke Halaman Pembukaan">🏠 HOME</button>
+        <button id="btn-prev" class="btn btn-outline" type="button" title="Halaman Sebelumnya">⬅ PREVIOUS</button>
+        <button id="btn-next" class="btn btn-primary" type="button" title="Halaman Berikutnya">NEXT ➡</button>
+        <button id="btn-replay-audio" class="btn btn-warning" type="button" title="Ulangi Audio Pengucapan">🔊 REPLAY AUDIO</button>
+        <button id="btn-fullscreen" class="btn btn-outline" type="button" title="Mode Layar Penuh">⛶ FULLSCREEN</button>
+        <button id="toggle-teacher-btn" class="btn btn-purple" type="button" title="Buka/Tutup Panel Guru (Shortcut: T)">👩‍🏫 PANEL GURU</button>
+      </div>
+    </header>
+
+    <!-- AUDIO FALLBACK / STATUS NOTICE -->
+    <div id="audio-notice" class="audio-status-banner" role="status" aria-live="polite"></div>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="workspace" class="workspace">
+      <!-- 16:9 CLASSROOM STAGE -->
+      <section class="projector-frame" aria-label="Layar Presentasi Kelas">
+        <div class="slide-header">
+          <div id="slide-kicker" class="slide-kicker">KEGIATAN 1 • PEMBUKAAN & APERSEPSI</div>
+          <div id="slide-time-pill" class="time-pill">⏱ 2 Menit</div>
+        </div>
+
+        <div id="slide-body" class="slide-body">
+          <!-- Rendered dynamically by JavaScript -->
+        </div>
+
+        <div class="slide-footer-nav">
+          <div id="step-dots" class="step-dots" aria-label="Navigasi Cepat 9 Tahap"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="footer-prev" class="btn btn-outline" type="button">⬅ PREVIOUS</button>
+            <button id="footer-next" class="btn btn-primary" type="button">NEXT ➡</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEACHER CONTROL DRAWER (HIDDEN IN PROJECTOR VIEW) -->
+      <aside id="teacher-drawer" class="teacher-drawer" aria-label="Panel Khusus Guru">
+        <div class="teacher-drawer-header">
+          <h2 class="teacher-drawer-title">👩‍🏫 Panel Khusus Guru (Operator)</h2>
+          <button id="btn-projector-view" class="btn btn-rose" type="button" style="padding:7px 11px; font-size:0.82rem;" title="Sembunyikan Panel Guru untuk Layar Proyektor">
+            🎬 Projector View
+          </button>
+        </div>
+
+        <div class="tp-section">
+          <div class="tp-label">Panduan & Alokasi Waktu</div>
+          <p id="tp-guide" class="tp-text"></p>
+          <div id="tp-script" class="tp-script"></div>
+        </div>
+
+        <div class="tp-section">
+          <div class="tp-label">Kunci Jawaban & Kontrol Jawaban</div>
+          <div id="tp-answer-key" class="tp-key"></div>
+          <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+            <button id="tp-toggle-answer" class="btn btn-success" type="button" style="padding:8px 12px; font-size:0.88rem;">
+              👁 Show / Hide Answer
+            </button>
+          </div>
+        </div>
+
+        <div class="tp-section">
+          <div class="tp-label">Papan Skor Kelompok (Otomatis)</div>
+          <div id="tp-score-summary" style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; margin-bottom:8px; font-weight:900;"></div>
+          <div class="score-btn-grid">
+            <button id="score-add-1" class="btn btn-primary" type="button" style="padding:8px 6px; font-size:0.84rem;">+10 Team 1</button>
+            <button id="score-add-2" class="btn btn-warning" type="button" style="padding:8px 6px; font-size:0.84rem;">+10 Team 2</button>
+            <button id="score-add-3" class="btn btn-success" type="button" style="padding:8px 6px; font-size:0.84rem;">+10 Team 3</button>
+          </div>
+          <button id="score-reset" class="btn btn-neutral" type="button" style="width:100%; padding:7px 10px; font-size:0.84rem;">
+            🔄 RESET SCORE
+          </button>
+        </div>
+
+        <div class="tp-section">
+          <div class="tp-label">Timer LKPD Cetak (10 Menit)</div>
+          <div id="tp-timer-readout" style="font-size:1.5rem; font-weight:900; text-align:center; margin:4px 0 8px; color:var(--primary-dark);">10:00</div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+            <button id="timer-start" class="btn btn-success" type="button" style="padding:7px 6px; font-size:0.82rem;">▶ START</button>
+            <button id="timer-pause" class="btn btn-warning" type="button" style="padding:7px 6px; font-size:0.82rem;">⏸ PAUSE</button>
+            <button id="timer-reset" class="btn btn-neutral" type="button" style="padding:7px 6px; font-size:0.82rem;">↺ RESET</button>
+          </div>
+        </div>
+
+        <div class="tp-section">
+          <div class="tp-label">Kontrol Audio & Navigasi Cepat</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button id="tp-audio-play" class="btn btn-primary" type="button" style="padding:7px 11px; font-size:0.82rem;">▶ Speak</button>
+            <button id="tp-audio-replay" class="btn btn-warning" type="button" style="padding:7px 11px; font-size:0.82rem;">🔊 Replay</button>
+            <button id="tp-audio-stop" class="btn btn-neutral" type="button" style="padding:7px 11px; font-size:0.82rem;">⏹ Stop</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="tp-nav-home" class="btn btn-neutral" type="button" style="padding:7px 10px; font-size:0.82rem;">🏠 HOME</button>
+            <button id="tp-nav-prev" class="btn btn-outline" type="button" style="padding:7px 10px; font-size:0.82rem;">⬅ PREV</button>
+            <button id="tp-nav-next" class="btn btn-primary" type="button" style="padding:7px 10px; font-size:0.82rem;">NEXT ➡</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SVG CARTOON ILLUSTRATIONS (PURE INLINE VECTOR ART, ZERO EXTERNAL URLS)
+       ========================================================================= */
+    const SVG_ART = {
+      classroom: `
+        <svg viewBox="0 0 520 340" role="img" aria-label="Ilustrasi ruang kelas dengan buku, pensil, papan tulis, tas, meja, dan kursi">
+          <rect x="0" y="0" width="520" height="255" rx="18" fill="#fef9c3"/>
+          <rect x="0" y="255" width="520" height="85" fill="#fde68a"/>
+          <line x1="0" y1="255" x2="520" y2="255" stroke="#d97706" stroke-width="4"/>
+          <!-- Chalkboard -->
+          <rect x="115" y="28" width="290" height="135" rx="12" fill="#1e3a2f" stroke="#92400e" stroke-width="8"/>
+          <text x="260" y="82" text-anchor="middle" fill="#fef08a" font-size="24" font-weight="900" font-family="sans-serif">CLASSROOM</text>
+          <text x="260" y="118" text-anchor="middle" fill="#bbf7d0" font-size="18" font-weight="700" font-family="sans-serif">A • AN • THINGS</text>
+          <rect x="170" y="154" width="180" height="9" rx="4" fill="#b45309"/>
+          <!-- Pencil on left -->
+          <g transform="translate(36, 58) rotate(-18)">
+            <rect x="0" y="0" width="24" height="115" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+            <polygon points="0,115 24,115 12,145" fill="#fed7aa" stroke="#854d0e" stroke-width="3"/>
+            <polygon points="8,135 16,135 12,145" fill="#1e293b"/>
+            <rect x="0" y="-14" width="24" height="14" rx="4" fill="#fb7185" stroke="#854d0e" stroke-width="3"/>
+          </g>
+          <!-- Bag on right -->
+          <g transform="translate(422, 145)">
+            <rect x="8" y="18" width="64" height="74" rx="14" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3.5"/>
+            <path d="M22,18 C22,0 58,0 58,18" fill="none" stroke="#1e3a8a" stroke-width="5"/>
+            <rect x="18" y="46" width="44" height="28" rx="6" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.5"/>
+            <circle cx="40" cy="56" r="4" fill="#fef08a"/>
+          </g>
+          <!-- Desk & Chair -->
+          <g transform="translate(95, 198)">
+            <rect x="0" y="24" width="145" height="16" rx="6" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+            <rect x="14" y="40" width="12" height="58" fill="#92400e"/>
+            <rect x="119" y="40" width="12" height="58" fill="#92400e"/>
+            <!-- Book on desk -->
+            <rect x="34" y="2" width="46" height="22" rx="4" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+            <line x1="57" y1="2" x2="57" y2="24" stroke="#fef2f2" stroke-width="2"/>
+          </g>
+          <g transform="translate(272, 206)">
+            <rect x="10" y="0" width="52" height="12" rx="5" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+            <rect x="14" y="12" width="8" height="82" fill="#92400e"/>
+            <rect x="50" y="12" width="8" height="82" fill="#92400e"/>
+            <rect x="6" y="42" width="62" height="14" rx="5" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+          </g>
+        </svg>
+      `,
+
+      book: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Buku">
+          <rect x="36" y="30" width="148" height="118" rx="12" fill="#ef4444" stroke="#7f1d1d" stroke-width="4"/>
+          <rect x="48" y="38" width="124" height="102" rx="6" fill="#fffbeb" stroke="#991b1b" stroke-width="2.5"/>
+          <line x1="110" y1="38" x2="110" y2="140" stroke="#991b1b" stroke-width="3"/>
+          <line x1="62" y1="62" x2="96" y2="62" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="62" y1="80" x2="96" y2="80" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="62" y1="98" x2="88" y2="98" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="124" y1="62" x2="158" y2="62" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="124" y1="80" x2="158" y2="80" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="132" y1="98" x2="158" y2="98" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      `,
+
+      pencil: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Pensil">
+          <g transform="translate(110, 90) rotate(35) translate(-22, -72)">
+            <rect x="0" y="0" width="44" height="102" rx="6" fill="#facc15" stroke="#854d0e" stroke-width="3.5"/>
+            <line x1="15" y1="0" x2="15" y2="102" stroke="#eab308" stroke-width="3"/>
+            <line x1="29" y1="0" x2="29" y2="102" stroke="#eab308" stroke-width="3"/>
+            <polygon points="0,102 44,102 22,146" fill="#fed7aa" stroke="#854d0e" stroke-width="3.5"/>
+            <polygon points="15,132 29,132 22,146" fill="#0f172a"/>
+            <rect x="0" y="-20" width="44" height="20" rx="6" fill="#fb7185" stroke="#854d0e" stroke-width="3.5"/>
+            <rect x="0" y="-6" width="44" height="8" fill="#cbd5e1" stroke="#854d0e" stroke-width="2.5"/>
+          </g>
+        </svg>
+      `,
+
+      pen: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Pulpen">
+          <g transform="translate(110, 90) rotate(-35) translate(-18, -70)">
+            <rect x="0" y="0" width="36" height="104" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="3.5"/>
+            <rect x="-4" y="18" width="10" height="46" rx="4" fill="#e2e8f0" stroke="#1e3a8a" stroke-width="2.5"/>
+            <polygon points="4,104 32,104 24,126 12,126" fill="#94a3b8" stroke="#1e3a8a" stroke-width="3"/>
+            <polygon points="14,126 22,126 18,142" fill="#0f172a"/>
+            <rect x="4" y="-18" width="28" height="18" rx="6" fill="#60a5fa" stroke="#1e3a8a" stroke-width="3"/>
+          </g>
+        </svg>
+      `,
+
+      ruler: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Penggaris">
+          <g transform="translate(24, 62) rotate(-14)">
+            <rect x="0" y="0" width="174" height="48" rx="8" fill="#fde047" stroke="#854d0e" stroke-width="3.5"/>
+            <line x1="20" y1="0" x2="20" y2="18" stroke="#713f12" stroke-width="3"/>
+            <line x1="40" y1="0" x2="40" y2="12" stroke="#713f12" stroke-width="2.5"/>
+            <line x1="60" y1="0" x2="60" y2="18" stroke="#713f12" stroke-width="3"/>
+            <line x1="80" y1="0" x2="80" y2="12" stroke="#713f12" stroke-width="2.5"/>
+            <line x1="100" y1="0" x2="100" y2="18" stroke="#713f12" stroke-width="3"/>
+            <line x1="120" y1="0" x2="120" y2="12" stroke="#713f12" stroke-width="2.5"/>
+            <line x1="140" y1="0" x2="140" y2="18" stroke="#713f12" stroke-width="3"/>
+            <line x1="158" y1="0" x2="158" y2="12" stroke="#713f12" stroke-width="2.5"/>
+          </g>
+        </svg>
+      `,
+
+      eraser: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Penghapus">
+          <g transform="translate(42, 56) rotate(-12)">
+            <rect x="0" y="0" width="138" height="68" rx="12" fill="#f9a8d4" stroke="#831843" stroke-width="3.5"/>
+            <rect x="34" y="0" width="70" height="68" fill="#38bdf8" stroke="#0c4a6e" stroke-width="3"/>
+            <text x="69" y="41" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="900" font-family="sans-serif">ERASER</text>
+          </g>
+        </svg>
+      `,
+
+      bag: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Tas">
+          <path d="M78,46 C78,18 142,18 142,46" fill="none" stroke="#1e3a8a" stroke-width="7" stroke-linecap="round"/>
+          <rect x="54" y="44" width="112" height="110" rx="22" fill="#3b82f6" stroke="#1e3a8a" stroke-width="4"/>
+          <rect x="74" y="88" width="72" height="46" rx="10" fill="#60a5fa" stroke="#1e3a8a" stroke-width="3"/>
+          <circle cx="110" cy="105" r="6" fill="#fef08a" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="62" y1="74" x2="158" y2="74" stroke="#1d4ed8" stroke-width="4"/>
+        </svg>
+      `,
+
+      chair: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Kursi">
+          <rect x="56" y="22" width="76" height="16" rx="6" fill="#d97706" stroke="#78350f" stroke-width="3.5"/>
+          <rect x="56" y="44" width="76" height="16" rx="6" fill="#d97706" stroke="#78350f" stroke-width="3.5"/>
+          <rect x="64" y="22" width="12" height="136" rx="4" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+          <rect x="114" y="22" width="12" height="136" rx="4" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+          <rect x="50" y="92" width="112" height="18" rx="7" fill="#f59e0b" stroke="#78350f" stroke-width="3.5"/>
+          <rect x="142" y="110" width="12" height="48" rx="4" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+        </svg>
+      `,
+
+      table: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Meja">
+          <rect x="24" y="54" width="172" height="22" rx="8" fill="#d97706" stroke="#78350f" stroke-width="3.5"/>
+          <rect x="38" y="76" width="16" height="78" rx="5" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+          <rect x="166" y="76" width="16" height="78" rx="5" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+          <line x1="54" y1="102" x2="166" y2="102" stroke="#92400e" stroke-width="5"/>
+        </svg>
+      `,
+
+      board: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Papan Tulis">
+          <rect x="22" y="28" width="176" height="114" rx="10" fill="#14532d" stroke="#92400e" stroke-width="8"/>
+          <text x="110" y="78" text-anchor="middle" fill="#fef08a" font-size="22" font-weight="900" font-family="sans-serif">ABC</text>
+          <line x1="56" y1="102" x2="164" y2="102" stroke="#bbf7d0" stroke-width="4" stroke-linecap="round"/>
+          <rect x="58" y="142" width="104" height="10" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+        </svg>
+      `,
+
+      crayon: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Gambar Krayon">
+          <g transform="translate(56, 36)">
+            <rect x="0" y="24" width="28" height="94" rx="4" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+            <polygon points="0,24 28,24 14,0" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+            <rect x="0" y="44" width="28" height="44" fill="#fca5a5"/>
+          </g>
+          <g transform="translate(96, 36)">
+            <rect x="0" y="24" width="28" height="94" rx="4" fill="#22c55e" stroke="#14532d" stroke-width="3"/>
+            <polygon points="0,24 28,24 14,0" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+            <rect x="0" y="44" width="28" height="44" fill="#86efac"/>
+          </g>
+          <g transform="translate(136, 36)">
+            <rect x="0" y="24" width="28" height="94" rx="4" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3"/>
+            <polygon points="0,24 28,24 14,0" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+            <rect x="0" y="44" width="28" height="44" fill="#93c5fd"/>
+          </g>
+        </svg>
+      `,
+
+      childRuler: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Anak memegang penggaris">
+          <circle cx="96" cy="52" r="24" fill="#fed7aa" stroke="#7c2d12" stroke-width="3"/>
+          <path d="M72,46 C74,24 120,24 122,46" fill="#1e293b"/>
+          <circle cx="88" cy="52" r="3" fill="#0f172a"/>
+          <circle cx="104" cy="52" r="3" fill="#0f172a"/>
+          <path d="M90,62 Q96,68 102,62" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="70" y="78" width="52" height="58" rx="12" fill="#8b5cf6" stroke="#4c1d95" stroke-width="3"/>
+          <rect x="108" y="88" width="84" height="22" rx="5" fill="#fde047" stroke="#854d0e" stroke-width="3"/>
+        </svg>
+      `,
+
+      bagContents: `
+        <svg viewBox="0 0 220 180" role="img" aria-label="Tas berisi buku dan pensil">
+          <rect x="34" y="68" width="152" height="86" rx="18" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3.5"/>
+          <rect x="54" y="34" width="58" height="44" rx="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+          <rect x="128" y="24" width="18" height="62" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+          <polygon points="128,86 146,86 137,104" fill="#fed7aa" stroke="#854d0e" stroke-width="2.5"/>
+        </svg>
+      `,
+
+      groupWork: `
+        <svg viewBox="0 0 280 190" role="img" aria-label="Anak-anak bekerja sama dalam kelompok">
+          <ellipse cx="140" cy="168" rx="115" ry="14" fill="#d1fae5"/>
+          <!-- Child 1 -->
+          <circle cx="72" cy="72" r="20" fill="#fed7aa" stroke="#7c2d12" stroke-width="3"/>
+          <path d="M52,66 C54,46 90,46 92,66" fill="#451a03"/>
+          <rect x="50" y="94" width="44" height="52" rx="12" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3"/>
+          <!-- Child 2 -->
+          <circle cx="140" cy="64" r="21" fill="#fde68a" stroke="#78350f" stroke-width="3"/>
+          <path d="M119,58 C122,36 158,36 161,58" fill="#1e293b"/>
+          <rect x="117" y="87" width="46" height="58" rx="12" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+          <!-- Child 3 -->
+          <circle cx="208" cy="72" r="20" fill="#fed7aa" stroke="#7c2d12" stroke-width="3"/>
+          <path d="M188,66 C190,46 226,46 228,66" fill="#7f1d1d"/>
+          <rect x="186" y="94" width="44" height="52" rx="12" fill="#10b981" stroke="#064e3b" stroke-width="3"/>
+          <!-- Shared worksheet -->
+          <rect x="108" y="114" width="64" height="42" rx="5" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+          <line x1="118" y1="126" x2="162" y2="126" stroke="#64748b" stroke-width="2.5"/>
+          <line x1="118" y1="136" x2="152" y2="136" stroke="#64748b" stroke-width="2.5"/>
+        </svg>
+      `
+    };
+
+    /* =========================================================================
+       2. CURRICULUM DATA (9 STAGES = EXACTLY 35 MINUTES)
+       ========================================================================= */
+    const STAGES = [
+      {
+        id: 0,
+        kicker: "KEGIATAN 1 • PEMBUKAAN & APERSEPSI",
+        shortTitle: "1. Pembukaan & Apersepsi",
+        duration: "2 Menit",
+        guide: "Sapa siswa dengan ramah, tanyakan kabar mereka, perkenalkan topik 'Things in the Classroom', dan siapkan siswa mengikuti pembelajaran selama 35 menit.",
+        script: 'Ucapkan: "Good morning, students! How are you today?" -> Sampaikan topik: "Today we learn Things in the Classroom." -> Minta siswa duduk rapi dan siap.',
+        answerKey: "Tidak ada kunci jawaban pada halaman pembukaan. Tekan tombol START atau NEXT untuk mulai."
+      },
+      {
+        id: 1,
+        kicker: "KEGIATAN 2 • MATERI VOCABULARY",
+        shortTitle: "2. Materi Vocabulary",
+        duration: "6 Menit",
+        guide: "Tampilkan 10 kosakata benda di kelas satu per satu. Minta siswa menirukan pengucapan bersama-sama lalu tunjuk benda nyata di kelas.",
+        script: 'Klik tombol audio/REPLAY, lalu ucapkan: "Listen and repeat together: Book... Repeat!" dan "Point to a real book/chair/table in our classroom!"',
+        answerKey: "10 Kosakata: Book (Buku), Pencil (Pensil), Pen (Pulpen), Ruler (Penggaris), Eraser (Penghapus), Bag (Tas), Chair (Kursi), Table (Meja), Board (Papan tulis), Crayon (Krayon)."
+      },
+      {
+        id: 2,
+        kicker: "KEGIATAN 3 • SIMPLE SENTENCE PATTERNS",
+        shortTitle: "3. Simple Sentence Patterns",
+        duration: "4 Menit",
+        guide: "Guru menekan tombol tampilkan pertanyaan, memberi kesempatan siswa menjawab lisan, lalu menekan SHOW ANSWER untuk menampilkan jawaban.",
+        script: 'Arahkan siswa menjawab lisan sebelum klik SHOW ANSWER: "What is this? Who can answer? Now let\'s check: It is a book!"',
+        answerKey: '1) What is this? -> It is a book. | 2) What is that? -> It is a board. | 3) What do you have? -> I have a ruler. | 4) What is in your bag? -> A book and a pencil.'
+      },
+      {
+        id: 3,
+        kicker: "KEGIATAN 4 • MATERI A DAN AN",
+        shortTitle: "4. Materi A dan An",
+        duration: "2 Menit",
+        guide: "Jelaskan perbedaan penggunaan 'A' (sebelum bunyi awal konsonan) dan 'AN' (sebelum bunyi awal vokal) melalui dua kolom contoh.",
+        script: 'Tanyakan: "Why do we say AN eraser, not A eraser? Because eraser starts with vowel sound /e/!" Minta siswa menirukan tiap contoh.',
+        answerKey: 'Kolom A (konsonan): A book, A pencil, A ruler, A chair. | Kolom AN (vokal): An eraser.'
+      },
+      {
+        id: 4,
+        kicker: "KEGIATAN 5 • CLASSROOM EXPRESSIONS",
+        shortTitle: "5. Classroom Expressions",
+        duration: "2 Menit",
+        guide: "Bacakan atau putar audio 4 ungkapan kelas beserta arti Bahasa Indonesia, lalu minta siswa menirukan bersama-sama.",
+        script: 'Ucapkan: "Listen and repeat together: Can you repeat, please? Here you are. Thank you. You\'re welcome."',
+        answerKey: 'Can you repeat, please? = Bisakah diulangi, tolong? | Here you are. = Ini dia. | Thank you. = Terima kasih. | You\'re welcome. = Sama-sama.'
+      },
+      {
+        id: 5,
+        kicker: "KEGIATAN 6 • PEMBAGIAN KELOMPOK & PAPAN SKOR",
+        shortTitle: "6. Kelompok & Papan Skor",
+        duration: "Transisi Kelompok",
+        guide: "Perkenalkan 3 kelompok (Total 13 siswa: Team 1 = 5 siswa, Team 2 = 4 siswa, Team 3 = 4 siswa). Guru dapat mengetik nama anggota kelompok secara langsung.",
+        script: 'Ucapkan: "We have 3 teams: Team 1 with 5 students, Team 2 with 4 students, and Team 3 with 4 students. Get ready for the games!"',
+        answerKey: "Team 1 (5 siswa), Team 2 (4 siswa), Team 3 (4 siswa). Gunakan tombol +10 untuk menambah poin kelompok."
+      },
+      {
+        id: 6,
+        kicker: "KEGIATAN 7 • GAME 1: GUESS THE OBJECT",
+        shortTitle: "7. Game 1: Guess the Object",
+        duration: "4 Menit",
+        guide: "Tampilkan gambar benda, beri waktu kelompok berdiskusi singkat, minta perwakilan menjawab lisan dalam Bahasa Inggris, tekan SHOW ANSWER, lalu beri +10 poin jika benar.",
+        script: 'Ucapkan: "Look at the picture! Discuss with your team. What object is this? Say it in English!"',
+        answerKey: "Soal 1: Book | Soal 2: Pencil | Soal 3: Chair | Soal 4: Eraser | Soal 5: Bag | Soal 6: Board. (Benar = +10 poin, Salah = 0 poin)."
+      },
+      {
+        id: 7,
+        kicker: "KEGIATAN 8 • GAME 2: LISTEN AND MATCH",
+        shortTitle: "8. Game 2: Listen and Match",
+        duration: "3 Menit",
+        guide: "Putar audio kata target (atau REPLAY), minta kelompok mendiskusikan gambar yang sesuai dan menjawab lisan, lalu tekan SHOW ANSWER dan beri +10 poin.",
+        script: 'Ucapkan: "Listen carefully! Click the audio button. Which picture matches the word you hear?"',
+        answerKey: "Ronde 1: Book | Ronde 2: Pencil | Ronde 3: Ruler | Ronde 4: Bag | Ronde 5: Chair. (Benar = +10 poin)."
+      },
+      {
+        id: 8,
+        kicker: "KEGIATAN 9 • LKPD CETAK (10 MENIT) & PENUTUP (2 MENIT)",
+        shortTitle: "9. LKPD Cetak & Penutup",
+        duration: "12 Menit (10 + 2)",
+        guide: "Bagikan LKPD cetak kepada 3 kelompok untuk dikerjakan selama 10 menit (Bagian A–D), jalankan timer 10:00, lalu pindah ke mode Penutup & Refleksi (2 menit).",
+        script: 'LKPD: "Group work time! You have 10 minutes. Work together on your printed worksheet." Penutup: "Great job, everyone! What is your favorite classroom object?"',
+        answerKey: "LKPD dikerjakan di lembar cetak di luar media (10 menit). Refleksi lisan di akhir (2 menit)."
+      }
+    ];
+
+    const VOCAB_ITEMS = [
+      { en: "Book", id: "Buku", art: SVG_ART.book },
+      { en: "Pencil", id: "Pensil", art: SVG_ART.pencil },
+      { en: "Pen", id: "Pulpen", art: SVG_ART.pen },
+      { en: "Ruler", id: "Penggaris", art: SVG_ART.ruler },
+      { en: "Eraser", id: "Penghapus", art: SVG_ART.eraser },
+      { en: "Bag", id: "Tas", art: SVG_ART.bag },
+      { en: "Chair", id: "Kursi", art: SVG_ART.chair },
+      { en: "Table", id: "Meja", art: SVG_ART.table },
+      { en: "Board", id: "Papan tulis", art: SVG_ART.board },
+      { en: "Crayon", id: "Krayon", art: SVG_ART.crayon }
+    ];
+
+    const SENTENCE_PATTERNS = [
+      {
+        category: "Asking about an object (1)",
+        question: "What is this?",
+        answer: "It is a book.",
+        art: SVG_ART.book,
+        note: "Menanyakan benda dekat (this) -> It is a book."
+      },
+      {
+        category: "Asking about an object (2)",
+        question: "What is that?",
+        answer: "It is a board.",
+        art: SVG_ART.board,
+        note: "Menanyakan benda agak jauh (that) -> It is a board."
+      },
+      {
+        category: "Asking what someone has",
+        question: "What do you have?",
+        answer: "I have a ruler.",
+        art: SVG_ART.childRuler,
+        note: "Menanyakan benda yang dimiliki -> I have a ruler."
+      },
+      {
+        category: "Asking about objects in a bag",
+        question: "What is in your bag?",
+        answer: "A book and a pencil.",
+        art: SVG_ART.bagContents,
+        note: "Menanyakan isi tas -> A book and a pencil."
+      }
+    ];
+
+    const ARTICLE_A_ITEMS = [
+      { phrase: "A book", art: SVG_ART.book },
+      { phrase: "A pencil", art: SVG_ART.pencil },
+      { phrase: "A ruler", art: SVG_ART.ruler },
+      { phrase: "A chair", art: SVG_ART.chair }
+    ];
+
+    const ARTICLE_AN_ITEMS = [
+      { phrase: "An eraser", art: SVG_ART.eraser }
+    ];
+
+    const CLASSROOM_EXPRESSIONS = [
+      { en: "Can you repeat, please?", id: "Bisakah diulangi, tolong?" },
+      { en: "Here you are.", id: "Ini dia." },
+      { en: "Thank you.", id: "Terima kasih." },
+      { en: "You're welcome.", id: "Sama-sama." }
+    ];
+
+    const GUESS_QUESTIONS = [
+      { imgKey: "book", choices: ["Book", "Bag", "Pen"], answer: "Book" },
+      { imgKey: "pencil", choices: ["Pencil", "Ruler", "Eraser"], answer: "Pencil" },
+      { imgKey: "chair", choices: ["Chair", "Table", "Board"], answer: "Chair" },
+      { imgKey: "eraser", choices: ["Eraser", "Crayon", "Book"], answer: "Eraser" },
+      { imgKey: "bag", choices: ["Bag", "Chair", "Pen"], answer: "Bag" },
+      { imgKey: "board", choices: ["Board", "Table", "Ruler"], answer: "Board" }
+    ];
+
+    const LISTEN_FIVE_WORDS = ["Book", "Pencil", "Ruler", "Bag", "Chair"];
+
+    /* =========================================================================
+       3. APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      currentStage: 0,
+      vocabIndex: 0,
+      patternIndex: 0,
+      showQuestion: true,
+      showAnswer: false,
+      guessIndex: 0,
+      listenRoundIndex: 0,
+      closingSubMode: "lkpd", // "lkpd" | "closing"
+      scores: [0, 0, 0],
+      teamMembers: [
+        "Anggota (5 siswa): ...",
+        "Anggota (4 siswa): ...",
+        "Anggota (4 siswa): ..."
+      ],
+      timerSeconds: 600, // 10 minutes = 600 seconds
+      timerRunning: false,
+      lastSpeechText: "Let's learn English! Things in the classroom.",
+      teacherDrawerOpen: true
+    };
+
+    let timerIntervalId = null;
+
+    /* =========================================================================
+       4. WEB SPEECH API AUDIO ENGINE WITH GRACEFUL FALLBACK
+       ========================================================================= */
+    function showAudioNotice(message, isWarning = false) {
+      const el = document.getElementById("audio-notice");
+      if (!el) return;
+      el.textContent = message;
+      el.style.background = isWarning ? "#fef3c7" : "#eff6ff";
+      el.style.color = isWarning ? "#78350f" : "#1e40af";
+      el.style.borderColor = isWarning ? "#fcd34d" : "#bfdbfe";
+      el.classList.add("visible");
+    }
+
+    function hideAudioNotice() {
+      const el = document.getElementById("audio-notice");
+      if (el) el.classList.remove("visible");
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (err) {
+        // Ignore browser speech cancel errors
+      }
+    }
+
+    function speakEnglish(text) {
+      if (!text) return;
+      state.lastSpeechText = text;
+      stopSpeech();
+
+      if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+        showAudioNotice(
+          `Audio otomatis tidak tersedia di browser ini. Silakan bacakan secara langsung: "${text}"`,
+          true
+        );
+        return;
+      }
+
+      try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = 0.88;
+        utterance.pitch = 1.05;
+
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const englishVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+        if (englishVoice) {
+          utterance.voice = englishVoice;
+        }
+
+        utterance.onerror = () => {
+          showAudioNotice(
+            `Audio belum dapat diputar pada perangkat ini. Guru dapat membacakan: "${text}"`,
+            true
+          );
+        };
+
+        hideAudioNotice();
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        showAudioNotice(
+          `Audio tidak dapat dijalankan. Guru dapat membacakan secara langsung: "${text}"`,
+          true
+        );
+      }
+    }
+
+    /* =========================================================================
+       5. SCOREBOARD & LKPD TIMER CONTROLLERS
+       ========================================================================= */
+    function addTeamScore(teamIdx, delta) {
+      state.scores[teamIdx] = Math.max(0, state.scores[teamIdx] + delta);
+      renderAll();
+    }
+
+    function resetAllScores() {
+      state.scores = [0, 0, 0];
+      renderAll();
+    }
+
+    function formatTime(sec) {
+      const safe = Math.max(0, sec);
+      const mins = Math.floor(safe / 60);
+      const rem = safe % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function startLkpdTimer() {
+      if (state.timerRunning) return;
+      state.timerRunning = true;
+      clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(() => {
+        if (state.timerSeconds > 0) {
+          state.timerSeconds -= 1;
+          updateTimerDisplays();
+        } else {
+          state.timerRunning = false;
+          clearInterval(timerIntervalId);
+          updateTimerDisplays();
+        }
+      }, 1000);
+      updateTimerDisplays();
+    }
+
+    function pauseLkpdTimer() {
+      state.timerRunning = false;
+      clearInterval(timerIntervalId);
+      updateTimerDisplays();
+    }
+
+    function resetLkpdTimer() {
+      state.timerRunning = false;
+      clearInterval(timerIntervalId);
+      state.timerSeconds = 600;
+      updateTimerDisplays();
+    }
+
+    function updateTimerDisplays() {
+      const formatted = formatTime(state.timerSeconds);
+      const tpReadout = document.getElementById("tp-timer-readout");
+      if (tpReadout) tpReadout.textContent = formatted;
+
+      const bigReadout = document.getElementById("lkpd-big-timer");
+      if (bigReadout) {
+        bigReadout.textContent = formatted;
+        if (state.timerSeconds <= 60) {
+          bigReadout.classList.add("warning");
+        } else {
+          bigReadout.classList.remove("warning");
+        }
+      }
+    }
+
+    /* =========================================================================
+       6. NAVIGATION & ANSWER VISIBILITY
+       ========================================================================= */
+    function goToStage(stageIdx) {
+      const clamped = Math.max(0, Math.min(STAGES.length - 1, stageIdx));
+      state.currentStage = clamped;
+      state.showQuestion = true;
+      state.showAnswer = false;
+      if (clamped === 8) {
+        state.closingSubMode = "lkpd";
+      }
+      renderAll();
+    }
+
+    function nextStage() {
+      if (state.currentStage < STAGES.length - 1) {
+        goToStage(state.currentStage + 1);
+      }
+    }
+
+    function prevStage() {
+      if (state.currentStage > 0) {
+        goToStage(state.currentStage - 1);
+      }
+    }
+
+    function toggleShowAnswer() {
+      state.showAnswer = !state.showAnswer;
+      renderSlideBody();
+    }
+
+    /* =========================================================================
+       7. SLIDE RENDERERS (9 STAGES)
+       ========================================================================= */
+    function renderWelcomeSlide() {
+      return `
+        <div class="welcome-grid">
+          <div>
+            <p class="hero-title-1">LET'S LEARN ENGLISH!</p>
+            <h1 class="hero-title-2">THINGS IN THE CLASSROOM</h1>
+            <p class="hero-sub">
+              Bahasa Inggris Kelas IV SD / Fase B • 13 Siswa (3 Kelompok) • Durasi 35 Menit
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button id="btn-start-lesson" class="btn btn-success btn-lg" type="button">
+                ▶ START PEMBELAJARAN
+              </button>
+              <button id="btn-welcome-audio" class="btn btn-warning btn-lg" type="button">
+                🔊 Greeting Audio
+              </button>
+            </div>
+          </div>
+          <div class="svg-box">
+            ${SVG_ART.classroom}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVocabularySlide() {
+      const item = VOCAB_ITEMS[state.vocabIndex];
+      return `
+        <div class="vocab-layout">
+          <div class="vocab-visual-card">
+            <div class="svg-box" style="max-height:220px;">${item.art}</div>
+            <div style="font-weight:800; color:#475569; margin-top:8px; font-size:1rem;">
+              Kosakata ${state.vocabIndex + 1} dari ${VOCAB_ITEMS.length}
+            </div>
+          </div>
+
+          <div>
+            <p class="vocab-word-en">${item.en}</p>
+            <p class="vocab-word-id">Artinya: ${item.id}</p>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <button id="vocab-speak-btn" class="btn btn-primary btn-lg" type="button">
+                🔊 Listen (${item.en})
+              </button>
+              <button id="vocab-replay-btn" class="btn btn-warning btn-lg" type="button">
+                🔁 REPLAY
+              </button>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+              <button id="vocab-prev-btn" class="btn btn-outline" type="button">⬅ Benda Sebelumnya</button>
+              <button id="vocab-next-btn" class="btn btn-outline" type="button">Benda Berikutnya ➡</button>
+            </div>
+
+            <div class="vocab-strip" aria-label="Pilih 10 Kosakata">
+              ${VOCAB_ITEMS.map((v, idx) => `
+                <button
+                  type="button"
+                  class="vocab-mini-btn ${idx === state.vocabIndex ? "active" : ""}"
+                  data-vocab-idx="${idx}"
+                >${idx + 1}. ${v.en}</button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSentencePatternsSlide() {
+      const pat = SENTENCE_PATTERNS[state.patternIndex];
+      return `
+        <div>
+          <div class="pattern-tabs">
+            ${SENTENCE_PATTERNS.map((p, idx) => `
+              <button
+                type="button"
+                class="pattern-tab ${idx === state.patternIndex ? "active" : ""}"
+                data-pattern-idx="${idx}"
+              >${p.category}</button>
+            `).join("")}
+          </div>
+
+          <div class="dialogue-box">
+            <div class="vocab-visual-card" style="min-height:230px;">
+              <div class="svg-box" style="max-height:200px;">${pat.art}</div>
+              <p style="margin:8px 0 0; font-weight:700; color:#334155; text-align:center; font-size:0.98rem;">
+                ${pat.note}
+              </p>
+            </div>
+
+            <div>
+              ${state.showQuestion ? `
+                <div class="bubble bubble-q">
+                  <span class="bubble-label">Question (Pertanyaan)</span>
+                  "${pat.question}"
+                </div>
+              ` : ""}
+
+              ${state.showAnswer ? `
+                <div class="bubble bubble-a">
+                  <span class="bubble-label">Answer (Jawaban)</span>
+                  "${pat.answer}"
+                </div>
+              ` : `
+                <div style="padding:12px 16px; border:2px dashed #94a3b8; border-radius:14px; color:#475569; font-weight:700; font-size:1.1rem; margin-bottom:12px;">
+                  Siswa menjawab secara lisan terlebih dahulu, lalu tekan <strong>SHOW ANSWER</strong>.
+                </div>
+              `}
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button id="pat-show-q-btn" class="btn btn-primary" type="button">
+                  ❓ Tampilkan Pertanyaan
+                </button>
+                <button id="pat-show-a-btn" class="btn btn-success" type="button">
+                  ${state.showAnswer ? "🙈 Hide Answer" : "👁 SHOW ANSWER"}
+                </button>
+                <button id="pat-audio-btn" class="btn btn-warning" type="button">
+                  🔊 Audio Kalimat
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderArticlesSlide() {
+      return `
+        <div>
+          <div class="article-rule-banner">
+            <span><strong>A</strong> = sebelum bunyi awal <u>konsonan</u></span>
+            <span><strong>AN</strong> = sebelum bunyi awal <u>vokal</u> (a, i, u, e, o)</span>
+          </div>
+
+          <div class="two-cols">
+            <div class="col-a">
+              <h3 class="col-heading" style="color:#1d4ed8;">KOLOM "A"</h3>
+              ${ARTICLE_A_ITEMS.map((item) => `
+                <div class="article-item">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="width:52px; display:inline-flex;">${item.art}</span>
+                    <span>${item.phrase}</span>
+                  </div>
+                  <button type="button" class="btn btn-primary article-audio-btn" data-speak="${item.phrase}" style="padding:8px 12px; font-size:0.9rem;">
+                    🔊
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="col-an">
+              <h3 class="col-heading" style="color:#be185d;">KOLOM "AN"</h3>
+              ${ARTICLE_AN_ITEMS.map((item) => `
+                <div class="article-item">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="width:68px; display:inline-flex;">${item.art}</span>
+                    <span style="font-size:1.55rem; color:#be185d;">${item.phrase}</span>
+                  </div>
+                  <button type="button" class="btn btn-rose article-audio-btn" data-speak="${item.phrase}" style="padding:8px 12px; font-size:0.9rem;">
+                    🔊 Audio
+                  </button>
+                </div>
+              `).join("")}
+              <div style="background:#fff; border-radius:12px; padding:12px 14px; font-size:1rem; font-weight:700; color:#831843; margin-top:12px;">
+                Tips kelas: Dengarkan bunyi awal kata benda. "Eraser" berbunyi awal vokal sehingga memakai <strong>An eraser</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExpressionsSlide() {
+      return `
+        <div class="expr-grid">
+          ${CLASSROOM_EXPRESSIONS.map((ex) => `
+            <div class="expr-card">
+              <div>
+                <p class="expr-en">"${ex.en}"</p>
+                <p class="expr-id">= ${ex.id}</p>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-primary expr-speak-btn" data-speak="${ex.en}" style="padding:9px 14px;">
+                  🔊 Listen & Repeat
+                </button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderTeamsAndScoreSlide() {
+      const teamMeta = [
+        { idx: 0, label: "TEAM 1", icon: "🦁", countText: "5 Siswa", cls: "team-1" },
+        { idx: 1, label: "TEAM 2", icon: "🐯", countText: "4 Siswa", cls: "team-2" },
+        { idx: 2, label: "TEAM 3", icon: "🐼", countText: "4 Siswa", cls: "team-3" }
+      ];
+
+      return `
+        <div>
+          <div class="teams-grid">
+            ${teamMeta.map((t) => `
+              <div class="team-card ${t.cls}">
+                <div class="team-header">
+                  <span>${t.icon} ${t.label}</span>
+                  <span>(${t.countText})</span>
+                </div>
+                <div class="team-score-big">${state.scores[t.idx]} pts</div>
+                <label style="font-size:0.85rem; font-weight:800;">Nama Anggota (opsional, diisi guru):</label>
+                <textarea
+                  class="team-members-input"
+                  data-team-idx="${t.idx}"
+                  aria-label="Daftar anggota ${t.label}"
+                >${state.teamMembers[t.idx]}</textarea>
+                <div style="display:flex; gap:8px; margin-top:4px;">
+                  <button type="button" class="btn btn-success quick-add-score" data-team="${t.idx}" style="flex:1; padding:9px 8px;">
+                    +10 ${t.label}
+                  </button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+            <button id="slide-reset-score" type="button" class="btn btn-neutral">
+              🔄 RESET SCORE (0 - 0 - 0)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScoreboardStrip() {
+      const colors = ["#dbeafe", "#fef3c7", "#d1fae5"];
+      const labels = ["Team 1", "Team 2", "Team 3"];
+      return `
+        <div class="mini-score-strip">
+          ${[0, 1, 2].map((i) => `
+            <span class="mini-score-pill" style="background:${colors[i]};">
+              ${labels[i]}: ${state.scores[i]}
+            </span>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderGuessGameSlide() {
+      const q = GUESS_QUESTIONS[state.guessIndex];
+      const artSvg = SVG_ART[q.imgKey] || SVG_ART.book;
+
+      return `
+        <div>
+          <div class="game-top-bar">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${GUESS_QUESTIONS.map((_, idx) => `
+                <button
+                  type="button"
+                  class="vocab-mini-btn ${idx === state.guessIndex ? "active" : ""}"
+                  data-guess-idx="${idx}"
+                >Soal ${idx + 1}</button>
+              `).join("")}
+            </div>
+            ${renderScoreboardStrip()}
+          </div>
+
+          <div class="guess-grid">
+            <div class="vocab-visual-card" style="min-height:220px;">
+              <div class="svg-box" style="max-height:195px;">${artSvg}</div>
+            </div>
+
+            <div>
+              <div style="font-size:1.35rem; font-weight:900; color:#1e293b;">
+                Soal ${state.guessIndex + 1} dari ${GUESS_QUESTIONS.length} — Apa nama benda ini?
+              </div>
+
+              <div class="choices-wrap">
+                ${q.choices.map((ch) => {
+                  const isCorrect = state.showAnswer && ch === q.answer;
+                  return `
+                    <div class="choice-chip ${isCorrect ? "reveal-correct" : ""}">
+                      ${ch} ${isCorrect ? "✓" : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <button id="guess-show-ans-btn" type="button" class="btn btn-purple">
+                  ${state.showAnswer ? "🙈 Hide Answer" : "👁 SHOW ANSWER"}
+                </button>
+                <button type="button" class="btn btn-primary quick-add-score" data-team="0" style="padding:9px 12px;">+10 Team 1</button>
+                <button type="button" class="btn btn-warning quick-add-score" data-team="1" style="padding:9px 12px;">+10 Team 2</button>
+                <button type="button" class="btn btn-success quick-add-score" data-team="2" style="padding:9px 12px;">+10 Team 3</button>
+              </div>
+
+              <div style="display:flex; gap:8px;">
+                <button id="guess-prev-btn" type="button" class="btn btn-outline">⬅ Soal Sebelumnya</button>
+                <button id="guess-next-btn" type="button" class="btn btn-outline">Soal Berikutnya ➡</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderListenMatchSlide() {
+      const targetWord = LISTEN_FIVE_WORDS[state.listenRoundIndex];
+      const wordToSvgKey = {
+        Book: "book",
+        Pencil: "pencil",
+        Ruler: "ruler",
+        Bag: "bag",
+        Chair: "chair"
+      };
+
+      return `
+        <div>
+          <div class="game-top-bar">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <button id="listen-play-btn" type="button" class="btn btn-primary">
+                🔊 Audio Kata (Ronde ${state.listenRoundIndex + 1}/${LISTEN_FIVE_WORDS.length})
+              </button>
+              <button id="listen-replay-btn" type="button" class="btn btn-warning">
+                🔁 REPLAY
+              </button>
+              <button id="listen-show-ans-btn" type="button" class="btn btn-purple">
+                ${state.showAnswer ? "🙈 Hide Answer" : "👁 SHOW ANSWER"}
+              </button>
+            </div>
+            ${renderScoreboardStrip()}
+          </div>
+
+          <div class="listen-five-grid">
+            ${LISTEN_FIVE_WORDS.map((word, idx) => {
+              const isTargetMatch = state.showAnswer && idx === state.listenRoundIndex;
+              return `
+                <div class="listen-card ${isTargetMatch ? "matched-reveal" : ""}">
+                  <div style="font-weight:900; color:#64748b; font-size:0.9rem;">Gambar ${idx + 1}</div>
+                  <div class="svg-box" style="max-height:110px;">${SVG_ART[wordToSvgKey[word]]}</div>
+                  <div class="listen-card-label">
+                    ${state.showAnswer ? word : "?"}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-success quick-add-score" data-team="0" style="padding:8px 12px;">+10 Team 1</button>
+              <button type="button" class="btn btn-warning quick-add-score" data-team="1" style="padding:8px 12px;">+10 Team 2</button>
+              <button type="button" class="btn btn-success quick-add-score" data-team="2" style="padding:8px 12px;">+10 Team 3</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="listen-prev-round" type="button" class="btn btn-outline">⬅ Ronde Sebelumnya</button>
+              <button id="listen-next-round" type="button" class="btn btn-outline">Ronde Berikutnya ➡</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLkpdAndClosingSlide() {
+      if (state.closingSubMode === "closing") {
+        return `
+          <div class="closing-banner">
+            <div style="margin-bottom:8px;">
+              <button id="switch-to-lkpd-btn" type="button" class="btn btn-outline" style="padding:7px 14px; font-size:0.9rem;">
+                ⬅ Kembali ke Timer LKPD (10 Menit)
+              </button>
+            </div>
+            <h2 class="closing-title">GREAT JOB, EVERYONE!</h2>
+            <p style="font-size:1.15rem; font-weight:700; color:#334155; margin:0 0 12px;">
+              Apresiasi untuk Team 1 (${state.scores[0]} pts), Team 2 (${state.scores[1]} pts), dan Team 3 (${state.scores[2]} pts)!
+            </p>
+            <div class="reflection-q">1. "What is your favorite classroom object?"</div>
+            <div class="reflection-q">2. "Can you say one sentence in English?"</div>
+            <p style="font-size:1.45rem; font-weight:900; color:var(--primary-dark); margin:16px 0 0;">
+              Keep Learning and Keep Practicing English! 🌟
+            </p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="lkpd-hero">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <span class="time-pill">📄 LKPD Cetak (Di Luar Media)</span>
+              <button id="switch-to-closing-btn" type="button" class="btn btn-success" style="padding:8px 14px; font-size:0.92rem;">
+                Lanjut ke Penutup & Refleksi ➡
+              </button>
+            </div>
+            <h2 style="font-size:clamp(2rem, 3.6vw, 3rem); font-weight:900; color:var(--primary-dark); margin:0 0 6px;">
+              GROUP WORK TIME!
+            </h2>
+            <p style="font-size:1.45rem; font-weight:800; color:var(--accent-green-dark); margin:0 0 12px;">
+              Let's work together!
+            </p>
+            <p style="font-size:1.05rem; font-weight:600; color:#334155; line-height:1.5; margin:0;">
+              Siswa mengerjakan LKPD cetak secara berkelompok selama <strong>10 menit</strong> (Bagian A–D) sementara guru berkeliling membimbing setiap kelompok.
+            </p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="svg-box" style="max-height:175px;">${SVG_ART.groupWork}</div>
+            <div id="lkpd-big-timer" class="timer-display ${state.timerSeconds <= 60 ? "warning" : ""}">
+              ${formatTime(state.timerSeconds)}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button id="stage-timer-start" type="button" class="btn btn-success">▶ START</button>
+              <button id="stage-timer-pause" type="button" class="btn btn-warning">⏸ PAUSE</button>
+              <button id="stage-timer-reset" type="button" class="btn btn-neutral">↺ RESET</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlideBody() {
+      const bodyEl = document.getElementById("slide-body");
+      if (!bodyEl) return;
+
+      const renderers = [
+        renderWelcomeSlide,
+        renderVocabularySlide,
+        renderSentencePatternsSlide,
+        renderArticlesSlide,
+        renderExpressionsSlide,
+        renderTeamsAndScoreSlide,
+        renderGuessGameSlide,
+        renderListenMatchSlide,
+        renderLkpdAndClosingSlide
+      ];
+
+      bodyEl.innerHTML = renderers[state.currentStage]();
+      bindSlideEvents();
+      updateTimerDisplays();
+    }
+
+    /* =========================================================================
+       8. BIND SLIDE-SPECIFIC INTERACTIONS
+       ========================================================================= */
+    function bindSlideEvents() {
+      const startBtn = document.getElementById("btn-start-lesson");
+      if (startBtn) startBtn.addEventListener("click", () => goToStage(1));
+
+      const welcomeAudio = document.getElementById("btn-welcome-audio");
+      if (welcomeAudio) {
+        welcomeAudio.addEventListener("click", () => {
+          speakEnglish("Good morning, students! How are you today? Let's learn English, things in the classroom.");
+        });
+      }
+
+      // Vocabulary events
+      const vocabSpeakBtn = document.getElementById("vocab-speak-btn");
+      if (vocabSpeakBtn) {
+        vocabSpeakBtn.addEventListener("click", () => {
+          speakEnglish(VOCAB_ITEMS[state.vocabIndex].en);
+        });
+      }
+
+      const vocabReplayBtn = document.getElementById("vocab-replay-btn");
+      if (vocabReplayBtn) {
+        vocabReplayBtn.addEventListener("click", () => {
+          speakEnglish(VOCAB_ITEMS[state.vocabIndex].en);
+        });
+      }
+
+      const vocabPrevBtn = document.getElementById("vocab-prev-btn");
+      if (vocabPrevBtn) {
+        vocabPrevBtn.addEventListener("click", () => {
+          state.vocabIndex = (state.vocabIndex - 1 + VOCAB_ITEMS.length) % VOCAB_ITEMS.length;
+          renderSlideBody();
+          speakEnglish(VOCAB_ITEMS[state.vocabIndex].en);
+        });
+      }
+
+      const vocabNextBtn = document.getElementById("vocab-next-btn");
+      if (vocabNextBtn) {
+        vocabNextBtn.addEventListener("click", () => {
+          state.vocabIndex = (state.vocabIndex + 1) % VOCAB_ITEMS.length;
+          renderSlideBody();
+          speakEnglish(VOCAB_ITEMS[state.vocabIndex].en);
+        });
+      }
+
+      document.querySelectorAll("[data-vocab-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.vocabIndex = Number(btn.getAttribute("data-vocab-idx"));
+          renderSlideBody();
+          speakEnglish(VOCAB_ITEMS[state.vocabIndex].en);
+        });
+      });
+
+      // Sentence pattern events
+      document.querySelectorAll("[data-pattern-idx]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.patternIndex = Number(tab.getAttribute("data-pattern-idx"));
+          state.showQuestion = true;
+          state.showAnswer = false;
+          renderSlideBody();
+        });
+      });
+
+      const patShowQ = document.getElementById("pat-show-q-btn");
+      if (patShowQ) {
+        patShowQ.addEventListener("click", () => {
+          state.showQuestion = true;
+          renderSlideBody();
+          speakEnglish(SENTENCE_PATTERNS[state.patternIndex].question);
+        });
+      }
+
+      const patShowA = document.getElementById("pat-show-a-btn");
+      if (patShowA) {
+        patShowA.addEventListener("click", () => {
+          state.showAnswer = !state.showAnswer;
+          renderSlideBody();
+          if (state.showAnswer) {
+            speakEnglish(SENTENCE_PATTERNS[state.patternIndex].answer);
+          }
+        });
+      }
+
+      const patAudioBtn = document.getElementById("pat-audio-btn");
+      if (patAudioBtn) {
+        patAudioBtn.addEventListener("click", () => {
+          const p = SENTENCE_PATTERNS[state.patternIndex];
+          const textToRead = state.showAnswer ? `${p.question} ${p.answer}` : p.question;
+          speakEnglish(textToRead);
+        });
+      }
+
+      // Articles & Expressions audio buttons
+      document.querySelectorAll(".article-audio-btn, .expr-speak-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const phrase = btn.getAttribute("data-speak");
+          speakEnglish(phrase);
+        });
+      });
+
+      // Team member inputs & score buttons
+      document.querySelectorAll(".team-members-input").forEach((ta) => {
+        ta.addEventListener("input", () => {
+          const tIdx = Number(ta.getAttribute("data-team-idx"));
+          state.teamMembers[tIdx] = ta.value;
+        });
+      });
+
+      document.querySelectorAll(".quick-add-score").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const teamIdx = Number(btn.getAttribute("data-team"));
+          addTeamScore(teamIdx, 10);
+        });
+      });
+
+      const slideResetScore = document.getElementById("slide-reset-score");
+      if (slideResetScore) {
+        slideResetScore.addEventListener("click", resetAllScores);
+      }
+
+      // Game 1: Guess the Object
+      document.querySelectorAll("[data-guess-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.guessIndex = Number(btn.getAttribute("data-guess-idx"));
+          state.showAnswer = false;
+          renderSlideBody();
+        });
+      });
+
+      const guessShowAns = document.getElementById("guess-show-ans-btn");
+      if (guessShowAns) {
+        guessShowAns.addEventListener("click", () => {
+          state.showAnswer = !state.showAnswer;
+          renderSlideBody();
+          if (state.showAnswer) {
+            speakEnglish(GUESS_QUESTIONS[state.guessIndex].answer);
+          }
+        });
+      }
+
+      const guessPrev = document.getElementById("guess-prev-btn");
+      if (guessPrev) {
+        guessPrev.addEventListener("click", () => {
+          state.guessIndex = (state.guessIndex - 1 + GUESS_QUESTIONS.length) % GUESS_QUESTIONS.length;
+          state.showAnswer = false;
+          renderSlideBody();
+        });
+      }
+
+      const guessNext = document.getElementById("guess-next-btn");
+      if (guessNext) {
+        guessNext.addEventListener("click", () => {
+          state.guessIndex = (state.guessIndex + 1) % GUESS_QUESTIONS.length;
+          state.showAnswer = false;
+          renderSlideBody();
+        });
+      }
+
+      // Game 2: Listen and Match
+      const listenPlay = document.getElementById("listen-play-btn");
+      if (listenPlay) {
+        listenPlay.addEventListener("click", () => {
+          speakEnglish(LISTEN_FIVE_WORDS[state.listenRoundIndex]);
+        });
+      }
+
+      const listenReplay = document.getElementById("listen-replay-btn");
+      if (listenReplay) {
+        listenReplay.addEventListener("click", () => {
+          speakEnglish(LISTEN_FIVE_WORDS[state.listenRoundIndex]);
+        });
+      }
+
+      const listenShowAns = document.getElementById("listen-show-ans-btn");
+      if (listenShowAns) {
+        listenShowAns.addEventListener("click", () => {
+          state.showAnswer = !state.showAnswer;
+          renderSlideBody();
+        });
+      }
+
+      const listenPrev = document.getElementById("listen-prev-round");
+      if (listenPrev) {
+        listenPrev.addEventListener("click", () => {
+          state.listenRoundIndex = (state.listenRoundIndex - 1 + LISTEN_FIVE_WORDS.length) % LISTEN_FIVE_WORDS.length;
+          state.showAnswer = false;
+          renderSlideBody();
+          speakEnglish(LISTEN_FIVE_WORDS[state.listenRoundIndex]);
+        });
+      }
+
+      const listenNext = document.getElementById("listen-next-round");
+      if (listenNext) {
+        listenNext.addEventListener("click", () => {
+          state.listenRoundIndex = (state.listenRoundIndex + 1) % LISTEN_FIVE_WORDS.length;
+          state.showAnswer = false;
+          renderSlideBody();
+          speakEnglish(LISTEN_FIVE_WORDS[state.listenRoundIndex]);
+        });
+      }
+
+      // Stage 9: LKPD & Closing sub-mode
+      const toClosingBtn = document.getElementById("switch-to-closing-btn");
+      if (toClosingBtn) {
+        toClosingBtn.addEventListener("click", () => {
+          state.closingSubMode = "closing";
+          renderSlideBody();
+          speakEnglish("Great job, everyone! Keep learning and keep practicing English!");
+        });
+      }
+
+      const toLkpdBtn = document.getElementById("switch-to-lkpd-btn");
+      if (toLkpdBtn) {
+        toLkpdBtn.addEventListener("click", () => {
+          state.closingSubMode = "lkpd";
+          renderSlideBody();
+        });
+      }
+
+      const stStart = document.getElementById("stage-timer-start");
+      const stPause = document.getElementById("stage-timer-pause");
+      const stReset = document.getElementById("stage-timer-reset");
+      if (stStart) stStart.addEventListener("click", startLkpdTimer);
+      if (stPause) stPause.addEventListener("click", pauseLkpdTimer);
+      if (stReset) stReset.addEventListener("click", resetLkpdTimer);
+    }
+
+    /* =========================================================================
+       9. CHROME, STEP DOTS & TEACHER PANEL RENDERING
+       ========================================================================= */
+    function renderChromeAndTeacherPanel() {
+      const stage = STAGES[state.currentStage];
+
+      document.getElementById("top-stage-title").textContent = stage.shortTitle;
+      document.getElementById("top-stage-meta").textContent = `Tahap ${state.currentStage + 1} dari 9 • Alokasi: ${stage.duration}`;
+      document.getElementById("slide-kicker").textContent = stage.kicker;
+      document.getElementById("slide-time-pill").textContent = `⏱ ${stage.duration}`;
+
+      const prevDisabled = state.currentStage === 0;
+      const nextDisabled = state.currentStage === STAGES.length - 1;
+      ["btn-prev", "footer-prev", "tp-nav-prev"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = prevDisabled;
+      });
+      ["btn-next", "footer-next", "tp-nav-next"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = nextDisabled;
+      });
+
+      const dotsContainer = document.getElementById("step-dots");
+      dotsContainer.innerHTML = STAGES.map((s) => {
+        const cls = s.id === state.currentStage ? "active" : (s.id < state.currentStage ? "done" : "");
+        return `<button type="button" class="step-dot ${cls}" data-step-jump="${s.id}" title="${s.shortTitle}">${s.id + 1}</button>`;
+      }).join("");
+
+      dotsContainer.querySelectorAll("[data-step-jump]").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          goToStage(Number(dot.getAttribute("data-step-jump")));
+        });
+      });
+
+      // Teacher panel fields
+      document.getElementById("tp-guide").textContent = stage.guide;
+      document.getElementById("tp-script").textContent = stage.script;
+      document.getElementById("tp-answer-key").textContent = stage.answerKey;
+
+      const scoreSummary = document.getElementById("tp-score-summary");
+      if (scoreSummary) {
+        scoreSummary.innerHTML = `
+          <div style="background:#dbeafe; padding:6px; border-radius:8px;">T1: ${state.scores[0]}</div>
+          <div style="background:#fef3c7; padding:6px; border-radius:8px;">T2: ${state.scores[1]}</div>
+          <div style="background:#d1fae5; padding:6px; border-radius:8px;">T3: ${state.scores[2]}</div>
+        `;
+      }
+
+      const workspace = document.getElementById("workspace");
+      const drawer = document.getElementById("teacher-drawer");
+      if (state.teacherDrawerOpen) {
+        workspace.classList.remove("no-drawer");
+        drawer.style.display = "flex";
+      } else {
+        workspace.classList.add("no-drawer");
+        drawer.style.display = "none";
+      }
+
+      updateTimerDisplays();
+    }
+
+    function renderAll() {
+      renderChromeAndTeacherPanel();
+      renderSlideBody();
+    }
+
+    /* =========================================================================
+       10. GLOBAL EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    function initApp() {
+      document.getElementById("btn-home").addEventListener("click", () => goToStage(0));
+      document.getElementById("tp-nav-home").addEventListener("click", () => goToStage(0));
+
+      document.getElementById("btn-prev").addEventListener("click", prevStage);
+      document.getElementById("footer-prev").addEventListener("click", prevStage);
+      document.getElementById("tp-nav-prev").addEventListener("click", prevStage);
+
+      document.getElementById("btn-next").addEventListener("click", nextStage);
+      document.getElementById("footer-next").addEventListener("click", nextStage);
+      document.getElementById("tp-nav-next").addEventListener("click", nextStage);
+
+      document.getElementById("btn-replay-audio").addEventListener("click", () => {
+        if (state.currentStage === 1) {
+          speakEnglish(VOCAB_ITEMS[state.vocabIndex].en);
+        } else if (state.currentStage === 7) {
+          speakEnglish(LISTEN_FIVE_WORDS[state.listenRoundIndex]);
+        } else {
+          speakEnglish(state.lastSpeechText);
+        }
+      });
+
+      document.getElementById("tp-audio-play").addEventListener("click", () => {
+        speakEnglish(state.lastSpeechText);
+      });
+      document.getElementById("tp-audio-replay").addEventListener("click", () => {
+        speakEnglish(state.lastSpeechText);
+      });
+      document.getElementById("tp-audio-stop").addEventListener("click", stopSpeech);
+
+      document.getElementById("tp-toggle-answer").addEventListener("click", toggleShowAnswer);
+
+      document.getElementById("score-add-1").addEventListener("click", () => addTeamScore(0, 10));
+      document.getElementById("score-add-2").addEventListener("click", () => addTeamScore(1, 10));
+      document.getElementById("score-add-3").addEventListener("click", () => addTeamScore(2, 10));
+      document.getElementById("score-reset").addEventListener("click", resetAllScores);
+
+      document.getElementById("timer-start").addEventListener("click", startLkpdTimer);
+      document.getElementById("timer-pause").addEventListener("click", pauseLkpdTimer);
+      document.getElementById("timer-reset").addEventListener("click", resetLkpdTimer);
+
+      // Toggle Teacher Drawer vs Projector View
+      document.getElementById("toggle-teacher-btn").addEventListener("click", () => {
+        state.teacherDrawerOpen = !state.teacherDrawerOpen;
+        renderChromeAndTeacherPanel();
+      });
+
+      document.getElementById("btn-projector-view").addEventListener("click", () => {
+        document.body.classList.toggle("projector-mode");
+        const isProj = document.body.classList.contains("projector-mode");
+        if (!isProj) {
+          state.teacherDrawerOpen = true;
+          renderChromeAndTeacherPanel();
+        }
+      });
+
+      // Fullscreen toggle
+      document.getElementById("btn-fullscreen").addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          showAudioNotice("Mode layar penuh tidak didukung pada konteks frame ini.", true);
+        }
+      });
+
+      // Keyboard shortcut 'T' to toggle teacher panel cleanly
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "textarea" || tag === "input") return;
+        if (e.key === "t" || e.key === "T") {
+          state.teacherDrawerOpen = !state.teacherDrawerOpen;
+          renderChromeAndTeacherPanel();
+        }
+      });
+
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => {};
+      }
+
+      renderAll();
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
